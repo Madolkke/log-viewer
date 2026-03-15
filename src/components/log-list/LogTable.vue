@@ -135,30 +135,35 @@ const fieldLabels: Record<string, string> = {
 <template>
   <div class="h-full flex flex-col bg-white">
     <!-- Header -->
-    <div class="px-4 py-3 border-b border-gray-200 flex items-center justify-between">
-      <h3 class="font-medium text-gray-900">日志列表</h3>
-      <span class="text-sm text-gray-500">{{ formatNumber(displayedLogs.length) }} 条</span>
+    <div class="px-4 py-3 border-b border-gray-100 flex items-center justify-between bg-gradient-to-r from-gray-50 to-white">
+      <div class="flex items-center gap-2">
+        <svg class="w-4 h-4 text-primary-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        <h3 class="font-medium text-gray-900">日志列表</h3>
+      </div>
+      <span class="text-sm text-gray-500 bg-gray-100 px-2 py-0.5 rounded-full">{{ formatNumber(displayedLogs.length) }} 条</span>
     </div>
 
     <!-- Field Selector -->
-    <div class="px-4 py-2 border-b border-gray-200 bg-gray-50">
+    <div class="px-4 py-2 border-b border-gray-100 bg-gray-50/50">
       <FieldSelector v-model="visibleFields" />
     </div>
 
     <!-- Table Header -->
-    <div class="px-4 py-2 border-b border-gray-200 bg-gray-100 text-xs font-medium text-gray-600 flex items-center">
+    <div class="px-4 py-2.5 border-b border-gray-100 bg-gray-50/80 text-xs font-medium text-gray-500 flex items-center uppercase tracking-wide">
       <div
         v-for="(visible, field) in visibleFields"
         :key="field"
         v-show="visible"
-        :class="['truncate cursor-pointer hover:text-gray-900', columnWidths[field]]"
+        :class="['truncate cursor-pointer hover:text-gray-700 transition-colors duration-150', columnWidths[field]]"
         @click="handleSort(field as keyof Log)"
       >
         <span class="inline-flex items-center gap-1">
           {{ fieldLabels[field] }}
           <svg
             v-if="sortField === field"
-            class="w-3 h-3"
+            class="w-3 h-3 text-primary-500"
             :class="sortDirection === 'asc' ? 'rotate-180' : ''"
             fill="none"
             stroke="currentColor"
@@ -173,10 +178,20 @@ const fieldLabels: Record<string, string> = {
     <!-- Table Body -->
     <div class="flex-1 overflow-y-auto">
       <div v-if="logStore.isLoading" class="flex items-center justify-center h-full">
-        <div class="text-gray-500">加载中...</div>
+        <div class="flex flex-col items-center gap-2 text-gray-400">
+          <svg class="w-8 h-8 animate-spin" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>加载中...</span>
+        </div>
       </div>
       <div v-else-if="displayedLogs.length === 0" class="flex items-center justify-center h-full">
-        <div class="text-gray-500">没有匹配的日志</div>
+        <div class="flex flex-col items-center gap-2 text-gray-400">
+          <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          </svg>
+          <span>没有匹配的日志</span>
+        </div>
       </div>
       <div v-else>
         <LogRow
@@ -193,20 +208,20 @@ const fieldLabels: Record<string, string> = {
     </div>
 
     <!-- Footer -->
-    <div class="p-3 border-t border-gray-200 bg-gray-50 flex items-center justify-between">
+    <div class="p-3 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between">
       <span class="text-xs text-gray-500">
         显示 {{ (currentPage - 1) * pageSize + 1 }}-{{ Math.min(currentPage * pageSize, displayedLogs.length) }} / {{ formatNumber(displayedLogs.length) }}
       </span>
       <div class="flex gap-1">
         <button
-          class="px-2 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-50"
+          class="px-3 py-1.5 text-xs border border-gray-300 rounded-lg hover:bg-white hover:border-gray-400 disabled:opacity-40 disabled:hover:bg-gray-50 disabled:hover:border-gray-300 transition-all duration-150 bg-white"
           :disabled="currentPage === 1"
           @click="prevPage"
         >
           上一页
         </button>
         <button
-          class="px-2 py-1 text-xs border border-gray-300 rounded hover:bg-gray-100 disabled:opacity-50"
+          class="px-3 py-1.5 text-xs border border-gray-300 rounded-lg hover:bg-white hover:border-gray-400 disabled:opacity-40 disabled:hover:bg-gray-50 disabled:hover:border-gray-300 transition-all duration-150 bg-white"
           :disabled="currentPage === totalPages"
           @click="nextPage"
         >

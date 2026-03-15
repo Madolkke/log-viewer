@@ -188,29 +188,42 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="h-full bg-white p-4 flex flex-col">
+  <div class="h-full bg-white flex flex-col border-t border-gray-100">
     <!-- Timeline Header -->
-    <div class="flex items-center justify-between mb-2">
-      <div class="flex items-center gap-4">
-        <span class="text-sm text-gray-500">全局时间轴</span>
-        <span v-if="globalTimeRange" class="text-xs text-gray-400">
-          {{ format(globalTimeRange.start, 'yyyy-MM-dd HH:mm:ss') }} —
-          {{ format(globalTimeRange.end, 'yyyy-MM-dd HH:mm:ss') }}
-        </span>
+    <div class="flex items-center justify-between px-4 py-2 border-b border-gray-100 bg-gray-50/50">
+      <div class="flex items-center gap-3">
+        <span class="text-xs font-medium text-gray-500 uppercase tracking-wide">全局时间轴</span>
+        <div v-if="globalTimeRange" class="flex items-center gap-1.5 text-xs text-gray-400">
+          <span class="font-mono">{{ format(globalTimeRange.start, 'MM-dd HH:mm') }}</span>
+          <span class="text-gray-300">→</span>
+          <span class="font-mono">{{ format(globalTimeRange.end, 'MM-dd HH:mm') }}</span>
+        </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button class="p-1 hover:bg-gray-100 rounded" title="缩小" @click="zoomOut">
-          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="flex items-center gap-0.5">
+        <button
+          class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-all duration-150"
+          title="缩小"
+          @click="zoomOut"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM13 10H7" />
           </svg>
         </button>
-        <button class="p-1 hover:bg-gray-100 rounded" title="放大" @click="zoomIn">
-          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button
+          class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-all duration-150"
+          title="放大"
+          @click="zoomIn"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
           </svg>
         </button>
-        <button class="p-1 hover:bg-gray-100 rounded" title="重置" @click="resetView">
-          <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button
+          class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-md transition-all duration-150"
+          title="重置"
+          @click="resetView"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
         </button>
@@ -218,29 +231,29 @@ onUnmounted(() => {
     </div>
 
     <!-- Timeline Track -->
-    <div ref="timelineRef" class="relative flex-1 bg-gray-100 rounded-lg overflow-hidden cursor-crosshair">
+    <div ref="timelineRef" class="relative flex-1 mx-4 my-2 bg-gray-100 rounded-lg overflow-hidden cursor-crosshair">
       <!-- Time markers -->
-      <div class="absolute inset-x-0 top-0 h-4 flex items-center text-xs text-gray-400 px-2">
+      <div class="absolute inset-x-0 top-0 h-5 flex items-end text-[10px] text-gray-400 px-2 pointer-events-none">
         <span
           v-for="marker in timeMarkers"
           :key="marker.position"
-          class="absolute"
-          :style="{ left: `${marker.position}%` }"
+          class="absolute font-medium tabular-nums"
+          :style="{ left: `${marker.position}%`, transform: 'translateX(-50%)' }"
         >
           {{ marker.label }}
         </span>
       </div>
 
       <!-- Annotation markers -->
-      <div class="absolute inset-x-0 top-5 bottom-0">
+      <div class="absolute inset-x-0 top-5 bottom-0 pointer-events-none">
         <!-- Point annotations -->
         <div
           v-for="marker in annotationMarkers.filter(m => m?.type === 'point')"
           :key="marker!.id"
-          class="absolute top-0 bottom-0 w-0.5 cursor-pointer group"
+          class="absolute top-0 bottom-0 w-0.5 cursor-pointer group pointer-events-auto"
           :style="{ left: `${marker!.position}%`, backgroundColor: marker!.color }"
         >
-          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity z-10">
+          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 bg-gray-800 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity z-20 shadow-lg">
             {{ marker!.title }}
           </div>
         </div>
@@ -249,10 +262,10 @@ onUnmounted(() => {
         <div
           v-for="marker in annotationMarkers.filter(m => m?.type === 'range')"
           :key="marker!.id"
-          class="absolute top-0 bottom-0 cursor-pointer group opacity-30"
+          class="absolute top-0 bottom-0 cursor-pointer group opacity-30 hover:opacity-50 transition-opacity pointer-events-auto"
           :style="{ left: `${marker!.position}%`, width: `${marker!.width}%`, backgroundColor: marker!.color }"
         >
-          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-1 bg-gray-800 text-white text-xs rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity z-10">
+          <div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 px-2 py-0.5 bg-gray-800 text-white text-[10px] rounded opacity-0 group-hover:opacity-100 whitespace-nowrap transition-opacity z-20 shadow-lg">
             {{ marker!.title }}
           </div>
         </div>
@@ -260,30 +273,33 @@ onUnmounted(() => {
 
       <!-- Selection Range -->
       <div
-        class="absolute top-5 bottom-2 bg-primary-100 border-l-2 border-r-2 border-primary-500 cursor-move"
+        class="absolute top-5 bottom-1 bg-primary-500/10 border-x-2 border-primary-500 cursor-move group"
         :style="{
           left: `${selectionStart}%`,
           width: `${selectionEnd - selectionStart}%`,
         }"
         @mousedown="handleMouseDown($event, 'move')"
       >
+        <!-- Selection fill with gradient -->
+        <div class="absolute inset-0 bg-gradient-to-b from-primary-500/5 to-primary-500/15" />
+
         <!-- Left Handle -->
         <div
-          class="absolute left-0 top-0 bottom-0 w-2 -ml-1 cursor-ew-resize hover:bg-primary-300 rounded-l"
+          class="absolute left-0 top-0 bottom-0 w-1.5 -ml-[3px] cursor-ew-resize group-hover:bg-primary-400/50 rounded-l transition-colors"
           @mousedown.stop="handleMouseDown($event, 'start')"
         />
 
         <!-- Right Handle -->
         <div
-          class="absolute right-0 top-0 bottom-0 w-2 -mr-1 cursor-ew-resize hover:bg-primary-300 rounded-r"
+          class="absolute right-0 top-0 bottom-0 w-1.5 -mr-[3px] cursor-ew-resize group-hover:bg-primary-400/50 rounded-r transition-colors"
           @mousedown.stop="handleMouseDown($event, 'end')"
         />
       </div>
 
-      <!-- Selection Info -->
+      <!-- Selection Info Badge -->
       <div
         v-if="currentSelection"
-        class="absolute top-1/2 -translate-y-1/2 bg-primary-600 text-white text-xs px-2 py-1 rounded shadow pointer-events-none"
+        class="absolute top-1/2 -translate-y-1/2 bg-white border border-primary-200 text-primary-700 text-[10px] px-2 py-0.5 rounded-full shadow-sm pointer-events-none font-medium tabular-nums"
         :style="{
           left: `${(selectionStart + selectionEnd) / 2}%`,
           transform: 'translate(-50%, -50%)',

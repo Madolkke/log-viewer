@@ -89,9 +89,10 @@ onUnmounted(() => {
   <div ref="selectRef" class="relative w-full">
     <div
       :class="[
-        'w-full rounded-lg border bg-white cursor-pointer transition-colors',
+        'w-full rounded-lg border bg-white cursor-pointer transition-all duration-150',
         'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500',
         'disabled:bg-gray-100 disabled:cursor-not-allowed',
+        'hover:border-gray-400',
         sizeClasses[size],
         error
           ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
@@ -112,7 +113,7 @@ onUnmounted(() => {
           <button
             v-if="clearable && selectedLabel"
             type="button"
-            class="p-0.5 hover:bg-gray-200 rounded"
+            class="p-0.5 hover:bg-gray-200 rounded transition-colors"
             @click="clearValue"
           >
             <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,7 +121,7 @@ onUnmounted(() => {
             </svg>
           </button>
           <svg
-            class="w-4 h-4 text-gray-400 transition-transform"
+            class="w-4 h-4 text-gray-400 transition-transform duration-200"
             :class="isOpen ? 'rotate-180' : ''"
             fill="none"
             stroke="currentColor"
@@ -135,26 +136,26 @@ onUnmounted(() => {
     <!-- Dropdown -->
     <Transition
       enter-active-class="transition ease-out duration-100"
-      enter-from-class="transform opacity-0 scale-95"
-      enter-to-class="transform opacity-100 scale-100"
+      enter-from-class="transform opacity-0 scale-95 -translate-y-1"
+      enter-to-class="transform opacity-100 scale-100 translate-y-0"
       leave-active-class="transition ease-in duration-75"
-      leave-from-class="transform opacity-100 scale-100"
-      leave-to-class="transform opacity-0 scale-95"
+      leave-from-class="transform opacity-100 scale-100 translate-y-0"
+      leave-to-class="transform opacity-0 scale-95 -translate-y-1"
     >
       <div
         v-if="isOpen"
-        class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-auto"
+        class="absolute z-50 w-full mt-1 bg-white border border-gray-200 rounded-xl shadow-elevated max-h-60 overflow-auto"
       >
         <ul class="py-1">
           <li
             v-for="option in options"
             :key="option.value"
             :class="[
-              'px-3 py-2 cursor-pointer transition-colors',
+              'px-3 py-2 cursor-pointer transition-colors duration-150',
               option.disabled
                 ? 'opacity-50 cursor-not-allowed'
-                : 'hover:bg-primary-50',
-              modelValue === option.value ? 'bg-primary-50 text-primary-700' : 'text-gray-700',
+                : 'hover:bg-primary-50 hover:text-primary-700',
+              modelValue === option.value ? 'bg-primary-50 text-primary-700 font-medium' : 'text-gray-700',
             ]"
             @click="selectOption(option)"
           >

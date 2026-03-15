@@ -23,19 +23,19 @@ const chartInfo = computed(() => ({
 <template>
   <div
     :class="[
-      'p-3 rounded-lg border cursor-pointer transition-colors group',
+      'p-3 rounded-xl border cursor-pointer transition-all duration-200 group',
       active
-        ? 'bg-primary-50 border-primary-300'
-        : 'bg-gray-50 border-gray-200 hover:border-primary-300',
+        ? 'bg-primary-50/80 border-primary-300 shadow-sm'
+        : 'bg-white border-gray-200 hover:border-primary-300 hover:shadow-sm',
     ]"
     @click="emit('select', chart.id)"
   >
     <div class="flex items-center justify-between">
       <div class="font-medium text-gray-900">{{ chart.name }}</div>
-      <div class="hidden group-hover:flex items-center gap-1">
+      <div class="hidden group-hover:flex items-center gap-0.5">
         <button
           type="button"
-          class="p-1 text-gray-400 hover:text-gray-600 rounded"
+          class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
           @click.stop="emit('rename', chart.id)"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -44,7 +44,7 @@ const chartInfo = computed(() => ({
         </button>
         <button
           type="button"
-          class="p-1 text-gray-400 hover:text-red-500 rounded"
+          class="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors"
           @click.stop="emit('delete', chart.id)"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

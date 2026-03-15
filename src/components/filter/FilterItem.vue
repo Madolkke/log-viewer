@@ -27,8 +27,8 @@ const fieldLabels: Record<string, string> = {
 
 <template>
   <div
-    class="p-3 border rounded-lg transition-colors"
-    :class="filter.enabled ? 'border-gray-300 bg-white' : 'border-gray-200 bg-gray-50'"
+    class="p-3 border rounded-xl transition-all duration-200"
+    :class="filter.enabled ? 'border-gray-200 bg-white shadow-sm hover:shadow' : 'border-gray-100 bg-gray-50/50'"
   >
     <!-- Filter Header -->
     <div class="flex items-center justify-between mb-2">
@@ -36,7 +36,7 @@ const fieldLabels: Record<string, string> = {
         <input
           type="checkbox"
           :checked="filter.enabled"
-          class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+          class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-4 h-4 cursor-pointer"
           @change="emit('toggle')"
         />
         <span class="text-sm font-medium text-gray-700">
@@ -45,7 +45,7 @@ const fieldLabels: Record<string, string> = {
       </div>
       <button
         type="button"
-        class="p-1 text-gray-400 hover:text-red-500 rounded"
+        class="p-1.5 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all duration-150"
         @click="emit('remove')"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

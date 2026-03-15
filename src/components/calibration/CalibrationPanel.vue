@@ -55,16 +55,16 @@ function formatOffset(seconds: number): string {
 
 <template>
   <div class="space-y-4">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-gray-500 leading-relaxed">
       为每个设备设置时间偏移量（秒），用于校准时间戳。
     </p>
 
     <!-- Device List -->
-    <div class="space-y-2 max-h-80 overflow-y-auto">
+    <div class="space-y-1.5 max-h-80 overflow-y-auto pr-1">
       <div
         v-for="device in deviceList"
         :key="device.deviceId"
-        class="flex items-center justify-between p-2 bg-gray-50 rounded-lg group"
+        class="flex items-center justify-between p-3 bg-gray-50/50 rounded-xl group hover:bg-gray-50 transition-colors"
       >
         <span class="text-sm text-gray-700 font-mono">{{ device.deviceId }}</span>
 
@@ -72,14 +72,14 @@ function formatOffset(seconds: number): string {
           <input
             v-model.number="editValue"
             type="number"
-            class="w-20 px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-primary-500"
+            class="w-20 px-2.5 py-1.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 hover:border-gray-400 transition-colors"
             @keyup.enter="saveEdit"
             @keyup.esc="cancelEdit"
           />
-          <span class="text-xs text-gray-500">秒</span>
+          <span class="text-xs text-gray-400">秒</span>
           <button
             type="button"
-            class="p-1 text-primary-600 hover:text-primary-700"
+            class="p-1.5 text-primary-600 hover:text-primary-700 hover:bg-primary-50 rounded-lg transition-colors"
             @click="saveEdit"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -88,7 +88,7 @@ function formatOffset(seconds: number): string {
           </button>
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-gray-600"
+            class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
             @click="cancelEdit"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -100,15 +100,15 @@ function formatOffset(seconds: number): string {
         <div v-else class="flex items-center gap-2">
           <span
             :class="[
-              'text-sm font-mono',
-              device.offsetSeconds !== 0 ? 'text-primary-600 font-medium' : 'text-gray-500',
+              'text-sm font-mono px-2 py-0.5 rounded-lg transition-colors',
+              device.offsetSeconds !== 0 ? 'text-primary-600 font-medium bg-primary-50' : 'text-gray-500',
             ]"
           >
             {{ formatOffset(device.offsetSeconds) }}
           </span>
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-gray-600 opacity-0 group-hover:opacity-100"
+            class="p-1.5 text-gray-400 hover:text-gray-600 hover:bg-gray-100 opacity-0 group-hover:opacity-100 rounded-lg transition-all"
             @click="startEdit(device.deviceId, device.offsetSeconds)"
           >
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -120,15 +120,20 @@ function formatOffset(seconds: number): string {
     </div>
 
     <!-- Actions -->
-    <div class="flex justify-between pt-2 border-t border-gray-200">
+    <div class="flex justify-between items-center pt-3 border-t border-gray-100">
       <button
         type="button"
-        class="text-sm text-red-600 hover:text-red-700"
+        class="text-sm text-red-600 hover:text-red-700 hover:bg-red-50 px-2 py-1 rounded-lg transition-colors"
         @click="resetAll"
       >
         重置全部
       </button>
-      <span class="text-xs text-gray-400">
+      <span
+        :class="[
+          'text-xs px-2 py-0.5 rounded-full',
+          calibrationStore.hasCalibrations ? 'bg-primary-100 text-primary-700' : 'bg-gray-100 text-gray-500',
+        ]"
+      >
         {{ calibrationStore.hasCalibrations ? '已配置校准' : '无校准配置' }}
       </span>
     </div>

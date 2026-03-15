@@ -34,7 +34,7 @@ const rightSidebarOpen = computed(() => uiStore.rightSidebarOpen)
         </main>
 
         <!-- Bottom Timeline -->
-        <div class="h-24 flex-shrink-0 border-t border-gray-200">
+        <div class="h-24 flex-shrink-0">
           <MainTimeline />
         </div>
       </div>

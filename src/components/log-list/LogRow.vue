@@ -22,15 +22,16 @@ const severityInfo = computed(() => SEVERITY_INFO[props.log.severity])
 <template>
   <div
     :class="[
-      'px-4 py-2 border-b border-gray-100 cursor-pointer transition-colors flex items-center text-sm',
-      highlighted ? 'bg-yellow-50 border-yellow-200' : '',
-      selected ? 'bg-primary-50 border-primary-200' : '',
-      !highlighted && !selected ? (Number(log.id.slice(-1)) % 2 === 0 ? 'bg-white' : 'bg-gray-50') : '',
+      'px-4 py-2.5 border-b border-gray-100/80 cursor-pointer transition-all duration-150 flex items-center text-sm',
+      highlighted ? 'bg-amber-50/80 border-amber-200' : '',
+      selected ? 'bg-primary-50/80 border-primary-200' : '',
+      !highlighted && !selected ? (Number(log.id.slice(-1)) % 2 === 0 ? 'bg-white' : 'bg-gray-50/50') : '',
+      'hover:bg-gray-100/80 hover:shadow-sm',
     ]"
     @click="emit('click')"
   >
     <!-- Timestamp -->
-    <div v-if="visibleFields.timestamp" :class="['text-gray-600 font-mono text-xs', columnWidths.timestamp]">
+    <div v-if="visibleFields.timestamp" :class="['text-gray-500 font-mono text-xs', columnWidths.timestamp]">
       {{ format(log.timestamp, 'HH:mm:ss') }}
     </div>
 
@@ -47,7 +48,7 @@ const severityInfo = computed(() => SEVERITY_INFO[props.log.severity])
     <!-- Severity -->
     <div v-if="visibleFields.severity" :class="[columnWidths.severity]">
       <span
-        class="px-1.5 py-0.5 text-xs rounded-full"
+        class="px-2 py-0.5 text-xs font-medium rounded-full"
         :style="{
           backgroundColor: severityInfo.bgColor,
           color: severityInfo.color,
@@ -58,12 +59,12 @@ const severityInfo = computed(() => SEVERITY_INFO[props.log.severity])
     </div>
 
     <!-- Type -->
-    <div v-if="visibleFields.type" :class="['text-gray-600 text-xs', columnWidths.type]">
+    <div v-if="visibleFields.type" :class="['text-gray-500 text-xs', columnWidths.type]">
       {{ log.type }}
     </div>
 
     <!-- Serial -->
-    <div v-if="visibleFields.serial" :class="['text-gray-500 font-mono text-xs', columnWidths.serial]">
+    <div v-if="visibleFields.serial" :class="['text-gray-400 font-mono text-xs', columnWidths.serial]">
       {{ log.serial }}
     </div>
 
@@ -73,13 +74,16 @@ const severityInfo = computed(() => SEVERITY_INFO[props.log.severity])
     </div>
 
     <!-- Line -->
-    <div v-if="visibleFields.line" :class="['text-gray-500 font-mono text-xs', columnWidths.line]">
+    <div v-if="visibleFields.line" :class="['text-gray-400 font-mono text-xs', columnWidths.line]">
       {{ log.line }}
     </div>
 
     <!-- Log Type -->
-    <div v-if="visibleFields.logType" :class="['text-xs', columnWidths.logType]">
-      <span :class="log.logType === 'diagnostic' ? 'text-blue-600' : 'text-green-600'">
+    <div v-if="visibleFields.logType" :class="['text-xs font-medium', columnWidths.logType]">
+      <span
+        class="px-2 py-0.5 rounded-full"
+        :class="log.logType === 'diagnostic' ? 'bg-blue-100 text-blue-700' : 'bg-green-100 text-green-700'"
+      >
         {{ log.logType === 'diagnostic' ? '诊断' : '用户' }}
       </span>
     </div>

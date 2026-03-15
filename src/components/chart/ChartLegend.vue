@@ -13,20 +13,20 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <div class="w-48 border-l border-gray-200 bg-white overflow-y-auto">
-    <div class="px-3 py-2 border-b border-gray-200 bg-gray-50">
+  <div class="w-52 border-l border-gray-100 bg-white/80 backdrop-blur-sm overflow-y-auto">
+    <div class="px-4 py-3 border-b border-gray-100 bg-gray-50/50 sticky top-0">
       <h4 class="text-sm font-medium text-gray-700">图例</h4>
     </div>
     <ul class="p-2 space-y-1">
       <li
         v-for="curve in curves"
         :key="curve.id"
-        class="flex items-center gap-2 p-2 rounded hover:bg-gray-50 group"
+        class="flex items-center gap-2.5 p-2.5 rounded-xl hover:bg-gray-50 group transition-all duration-150"
       >
         <!-- Color indicator -->
         <button
           type="button"
-          class="w-3 h-3 rounded-full flex-shrink-0 border-2"
+          class="w-3.5 h-3.5 rounded-full flex-shrink-0 border-2 transition-all duration-150 hover:scale-110"
           :style="{
             backgroundColor: curve.visible ? curve.color : 'transparent',
             borderColor: curve.color,
@@ -37,7 +37,7 @@ const emit = defineEmits<{
         <!-- Name -->
         <span
           :class="[
-            'flex-1 text-sm truncate',
+            'flex-1 text-sm truncate transition-colors duration-150',
             curve.visible ? 'text-gray-900' : 'text-gray-400',
           ]"
         >
@@ -45,10 +45,10 @@ const emit = defineEmits<{
         </span>
 
         <!-- Actions -->
-        <div class="hidden group-hover:flex items-center gap-1">
+        <div class="hidden group-hover:flex items-center gap-0.5">
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-gray-600"
+            class="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded transition-colors"
             @click="emit('edit', curve.id)"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -57,7 +57,7 @@ const emit = defineEmits<{
           </button>
           <button
             type="button"
-            class="p-1 text-gray-400 hover:text-red-500"
+            class="p-1 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded transition-colors"
             @click="emit('remove', curve.id)"
           >
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

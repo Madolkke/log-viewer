@@ -17,19 +17,19 @@ const fields = Object.keys(fieldLabels)
 </script>
 
 <template>
-  <div class="flex items-center gap-2 flex-wrap">
-    <span class="text-xs text-gray-500">显示:</span>
+  <div class="flex items-center gap-3 flex-wrap">
+    <span class="text-xs text-gray-500 font-medium">显示:</span>
     <label
       v-for="field in fields"
       :key="field"
-      class="inline-flex items-center gap-1 text-xs cursor-pointer"
+      class="inline-flex items-center gap-1.5 text-xs cursor-pointer px-2 py-1 rounded-lg hover:bg-gray-100 transition-colors select-none"
     >
       <input
         v-model="visibleFields![field]"
         type="checkbox"
-        class="rounded border-gray-300 text-primary-600 focus:ring-primary-500"
+        class="rounded border-gray-300 text-primary-600 focus:ring-primary-500 w-3.5 h-3.5"
       />
-      {{ fieldLabels[field] }}
+      <span class="text-gray-600">{{ fieldLabels[field] }}</span>
     </label>
   </div>
 </template>

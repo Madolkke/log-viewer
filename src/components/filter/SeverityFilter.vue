@@ -40,34 +40,34 @@ function clearAll() {
 
 <template>
   <div>
-    <div class="flex flex-wrap gap-1 mb-2">
+    <div class="flex flex-wrap gap-1.5 mb-2">
       <button
         v-for="severity in severityLevels"
         :key="severity"
         type="button"
         :class="[
-          'px-2 py-1 text-xs rounded-full transition-colors',
+          'px-2.5 py-1 text-xs font-medium rounded-lg transition-all duration-150',
           isSelected(severity)
-            ? 'text-white'
+            ? 'text-white shadow-sm'
             : 'bg-gray-100 text-gray-600 hover:bg-gray-200',
         ]"
-        :style="isSelected(severity) ? { backgroundColor: SEVERITY_INFO[severity].bgColor } : {}"
+        :style="isSelected(severity) ? { backgroundColor: SEVERITY_INFO[severity].color } : {}"
         @click="toggleSeverity(severity)"
       >
         {{ SEVERITY_INFO[severity].label }}
       </button>
     </div>
-    <div class="flex gap-2">
+    <div class="flex gap-3">
       <button
         type="button"
-        class="text-xs text-primary-600 hover:text-primary-700"
+        class="text-xs text-primary-600 hover:text-primary-700 hover:bg-primary-50 px-2 py-0.5 rounded transition-colors"
         @click="selectAll"
       >
         全选
       </button>
       <button
         type="button"
-        class="text-xs text-gray-500 hover:text-gray-700"
+        class="text-xs text-gray-500 hover:text-gray-700 hover:bg-gray-100 px-2 py-0.5 rounded transition-colors"
         @click="clearAll"
       >
         清除

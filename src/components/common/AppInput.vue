@@ -34,6 +34,8 @@ const sizeClasses = {
   lg: 'px-4 py-2.5 text-base',
 }
 
+const baseInputClasses = 'w-full rounded-lg border bg-white transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 disabled:bg-gray-100 disabled:cursor-not-allowed placeholder:text-gray-400 hover:border-gray-400'
+
 function handleInput(event: Event) {
   const target = event.target as HTMLInputElement
   const value = props.type === 'number' ? Number(target.value) : target.value
@@ -51,13 +53,10 @@ function handleInput(event: Event) {
         :placeholder="placeholder"
         :disabled="disabled"
         :class="[
-          'w-full rounded-lg border bg-white transition-colors',
-          'focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500',
-          'disabled:bg-gray-100 disabled:cursor-not-allowed',
-          'placeholder:text-gray-400',
+          baseInputClasses,
           sizeClasses[size],
           error
-            ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
+            ? 'border-red-300 focus:ring-red-500 focus:border-red-500 hover:border-red-400'
             : 'border-gray-300',
         ]"
         @input="handleInput"

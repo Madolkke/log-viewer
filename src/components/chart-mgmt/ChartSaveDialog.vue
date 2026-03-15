@@ -33,9 +33,9 @@ function close() {
 
 <template>
   <AppModal :model-value="modelValue" title="保存图表" size="sm" @update:model-value="emit('update:modelValue', $event)">
-    <div class="space-y-4">
+    <div class="space-y-3">
       <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">图表名称</label>
+        <label class="block text-sm font-medium text-gray-700 mb-1.5">图表名称</label>
         <AppInput
           v-model="name"
           placeholder="输入图表名称"
